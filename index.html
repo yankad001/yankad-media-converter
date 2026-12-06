@@ -1,85 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d18">
-  <meta name="description" content="Extract MP3 audio from your own video files with YANKAD MEDIA CONVERTER.">
-  <title>YANKAD MEDIA CONVERTER</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>YANKAD MEDIA CONVERTER</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-icon">Y</span><span>YANKAD <b>MEDIA</b><small>CONVERTER</small></span></a>
-    <span class="privacy"><i></i> Private on your device</span>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="eyebrow"><span>●</span> SIMPLE • PRIVATE • FREE</div>
-      <h1>Turn your videos<br><span>into MP3 audio.</span></h1>
-      <p>Extract the sound from a video you own or have permission to use. Your file is processed in your browser.</p>
-    </section>
-
-    <section class="converter-card">
-      <div class="card-heading">
-        <div><h2>Video to MP3</h2><p>Choose a video file to get started</p></div>
-        <div class="mp3-mark">MP3</div>
-      </div>
-
-      <label class="upload-zone" id="dropZone" for="videoInput">
-        <input id="videoInput" type="file" accept="video/*,.mp4,.mov,.mkv,.webm,.avi,.m4v">
-        <span class="upload-icon">↑</span>
-        <strong>Tap to select a video</strong>
-        <span class="upload-sub">or choose a file from your phone</span>
-        <span class="file-types">MP4 · MOV · MKV · WEBM · AVI (browser/device support varies)</span>
-      </label>
-
-      <div class="file-info hidden" id="fileInfo">
-        <div class="file-symbol">▶</div>
-        <div class="file-details"><strong id="fileName">video.mp4</strong><span id="fileSize">0 MB</span></div>
-        <button class="remove-btn" id="removeFile" type="button" aria-label="Remove selected video">×</button>
-      </div>
-
-      <div class="settings">
-        <label for="quality">MP3 audio quality</label>
-        <select id="quality">
-          <option value="128k">Standard — 128 kbps (smaller file)</option>
-          <option value="192k" selected>High — 192 kbps (recommended)</option>
-          <option value="320k">Very high — 320 kbps (larger file)</option>
-        </select>
-        <p class="hint">Higher bitrate can create a larger MP3 file. It cannot restore detail that wasn't in the original audio.</p>
-      </div>
-
-      <button class="convert-btn" id="convertBtn" type="button" disabled>
-        <span>♫</span> Convert to MP3
-      </button>
-
-      <div class="progress-area hidden" id="progressArea">
-        <div class="progress-top"><span id="statusText">Preparing converter…</span><b id="progressPercent">0%</b></div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-        <p class="hint" id="progressHint">Keep this page open while converting.</p>
-      </div>
-
-      <div class="result hidden" id="result">
-        <div class="success-icon">✓</div>
-        <div class="result-copy"><strong>Your MP3 is ready</strong><span id="resultName">audio.mp3</span></div>
-        <a class="download-btn" id="downloadLink" href="#" download="audio.mp3">Download MP3</a>
-      </div>
-
-      <div class="error hidden" id="errorBox" role="alert"></div>
-      <p class="footnote">Files are processed locally in this browser session. Conversion uses your device's memory and battery. Do not close this tab before it finishes.</p>
-    </section>
-
-    <section class="steps">
-      <h2>How it works</h2>
-      <div class="step"><span>01</span><div><b>Select a video</b><p>Choose a video saved on your device.</p></div></div>
-      <div class="step"><span>02</span><div><b>Choose audio quality</b><p>Select the MP3 bitrate you prefer.</p></div></div>
-      <div class="step"><span>03</span><div><b>Convert and download</b><p>Save the extracted MP3 to your device.</p></div></div>
-    </section>
-  </main>
-
-  <footer>© <span id="year"></span> YANKAD MEDIA CONVERTER. Use responsibly.</footer>
-  <script type="module" src="script.js"></script>
-</body>
-</html>
+<main class="wrap">
+<header><a class="brand" href="./"><span class="logo">Y</span> YANKAD <span class="muted">MEDIA</span></a><span class="tag">VIDEO TO MP3</span></header>
+<section class="hero"><p class="eyebrow">SIMPLE · PRIVATE · IN YOUR BROWSER</p><h1>Turn your videos<br><span>into MP3 audio.</span></h1><p class="intro">Convert a video file you have permission to use. Choose your audio quality and save the MP3 to your device.</p></section>
+<section class="panel">
+<div class="panel-head"><div><p class="eyebrow">AUDIO CONVERTER</p><h2>Make your MP3</h2></div><span class="format">MP3</span></div>
+<label class="upload" for="videoInput"><span class="upload-icon">↑</span><strong>Choose a video file</strong><small>Tap to browse your device</small><small class="types">MP4, MOV, WEBM and other supported video formats</small></label>
+<input id="videoInput" type="file" accept="video/*,.mkv,.avi,.mov,.mp4,.webm" hidden>
+<div class="file-row"><div><small>SELECTED FILE</small><strong id="fileName">No file selected</strong></div><span id="fileSize">—</span></div>
+<label class="field-label" for="quality">MP3 audio quality</label>
+<select id="quality"><option value="128">128 kbps — Smaller file</option><option value="192" selected>192 kbps — Balanced</option><option value="320">320 kbps — Higher quality</option></select>
+<button id="convertBtn" type="button">Convert to MP3 <span>→</span></button>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div>
+<p id="status" class="status" aria-live="polite">Choose a video to get started.</p>
+<a id="downloadLink" class="download" hidden>Download MP3</a>
+</section>
+<section class="steps"><article><b>01</b><div><strong>Select</strong><p>Choose a video stored on your device.</p></div></article><article><b>02</b><div><strong>Convert</strong><p>Pick a bitrate and convert it to MP3.</p></div></article><article><b>03</b><div><strong>Save</strong><p>Download the audio file when ready.</p></div></article></section>
+<p class="note">Your file is processed in your browser. Keep this page open while converting. Large videos may not work on devices with limited memory. Only convert content you own or are authorized to use.</p>
+<footer>© <span id="year"></span> YANKAD MEDIA CONVERTER</footer>
+</main>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+<script type="module" src="script.js"></script>
+</body></html>
