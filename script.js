@@ -165,8 +165,8 @@ async function loadFFmpeg() {
     ffmpeg = null;
 
     throw new Error(
-      "Failed to load FFmpeg. Check your connection and confirm that worker.js, const.js, and errors.js are uploaded correctly inside assets/ffmpeg."
-    );
+  "FFmpeg ERROR: " + (error?.message || String(error))
+);
 
   } finally {
     ffmpegLoading = false;
